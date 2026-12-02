@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Linux (portable .NET 10) build of the OpenIrisDPI plugin, for the OpenIris Linux port
+       (ak1995/OpenIris, branch ubuntu-26.04). Compiles the same sources as ../OpenIrisDPI/OpenIrisDPI.csproj
+       (the Windows .NET Framework build, unchanged) and puts the DLL in OpenIris's Plugins folder.
+         dotnet build linux/OpenIrisDPI.csproj
+       Expects OpenIris next to this repo (../OpenIris); override with -p:OpenIrisDir=/path/to/OpenIris/ -->
+  <PropertyGroup>
+    <OpenIrisDir Condition="'$(OpenIrisDir)' == ''">$(MSBuildThisFileDirectory)../../OpenIris/</OpenIrisDir>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <TargetFramework>net10.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <AssemblyName>OpenIrisDPI</AssemblyName>
+    <RootNamespace>OpenIrisDPI</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputPath>$(OpenIrisDir)bin/net10.0/x64/$(Configuration)/Plugins/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="LinuxShims.cs;../OpenIrisDPI/OpenIrisDPI.cs;../OpenIrisDPI/OpenIrisDPIPipeline.cs;../OpenIrisDPI/Properties/AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The EmguCV that OpenIris uses (exact version), and MEF for plugin discovery. Supplied by OpenIris at run time. -->
+    <PackageReference Include="Emgu.CV" Version="[4.12.0.5764]" ExcludeAssets="runtime" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="10.0.0" ExcludeAssets="runtime" />
+    <ProjectReference Include="$(OpenIrisDir)source/OpenIrisLib/OpenIrisLib.csproj"
+                      AdditionalProperties="OpenIrisTargetFramework=net10.0;Platform=x64"
+                      SetTargetFramework="TargetFramework=net10.0">
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+</Project>
