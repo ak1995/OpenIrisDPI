@@ -1,5 +1,11 @@
 # OpenIrisDPI on Linux
 
+OpenIrisDPI is by Ryan Ressmeyer et al. ([ryan-ressmeyer/OpenIrisDPI](https://github.com/ryan-ressmeyer/OpenIrisDPI);
+Ressmeyer et al., J Neurosci Methods 2026; cite that paper). OpenIris is by the Ocular-Motor lab at UC Berkeley
+([ocular-motor-lab/OpenIris](https://github.com/ocular-motor-lab/OpenIris)), and its initial Linux port is by Declan
+Rowley ([decrow3](https://github.com/decrow3)). This folder was added by Aravind Krishna (Huk lab, UCLA), with Claude
+Code (Anthropic).
+
 Builds the unchanged plugin sources (`../OpenIrisDPI/*.cs`) for the Linux port of OpenIris
 ([ak1995/OpenIris](https://github.com/ak1995/OpenIris), branch `ubuntu-26.04`: .NET 10, EmguCV 4.12, browser
 interface). The Windows project (`../OpenIrisDPI/OpenIrisDPI.csproj`) is untouched.
